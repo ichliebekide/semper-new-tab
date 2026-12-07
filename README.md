@@ -1,104 +1,110 @@
 # Semper New Tab
 
-Firefox-Erweiterung, die den neuen Tab ersetzt: App-Kacheln, Suche, große Uhr, Wetter, Notizen, Erinnerungen, Fokusmodus mit Tagesaufgaben und Timer, eigene Hintergründe.
+A Firefox extension that replaces the new tab page: app tiles, search, a big clock, weather, notes, reminders, a focus mode with daily tasks and a timer, and custom backgrounds. Available in English and German.
 
-## Funktionen
+## Features
 
-- **App-Kacheln** – über das **+** am rechten Rand hinzufügen:
-  - *Beliebt*: bekannte Seiten mit Markensymbol, Suchfeld, beliebige Adresse eintippen
-  - *Eigene*: Adresse, Name, Symbol per URL oder Datei, Hintergrundfarbe, Zoom
-  - *Firefox*: deine meistbesuchten Seiten
-  - Kacheln per Drag & Drop sortieren, Links aus der Lesezeichenleiste direkt auf die Fläche ziehen, Stift = bearbeiten, × = entfernen (mit Rückgängig)
-- **Kachel-Design** (Paletten-Button in der Leiste) – 12 Vorlagen (Klassisch, Neon, Regenbogen, Glas, Markenglühen, Cyber, Kristall, Traum, Glut, Wappen, Retro, Minimal) mit Live-Vorschau, oder alles selbst einstellen:
-  - Form: Abgerundet (Radius frei), Eckig, Kreis, Squircle, Blatt, Tropfen, Blob, Sechseck, Achteck, Raute, Schild
-  - Rahmen: Farbe, Verlauf oder Regenbogen; Breite, Deckkraft, drehende Animation
-  - Leuchten: beim Darüberfahren, immer oder pulsierend – in Rahmenfarbe, Kachelfarbe oder eigener Farbe, Stärke regelbar
-  - Hover: Anheben, Zoom, 3D-Kippen, Wackeln, Hüpfen, Drehen, Schweben; Glanz-Effekt, Schatten, Beschriftung
-  - jede Kachel kann zusätzlich eine eigene Rahmenfarbe bekommen (Stift → „Eigene Rahmenfarbe“)
-- **Suche** – nutzt die Firefox-Suchmaschine; links umschaltbar auf andere Suchmaschinen oder KI (Claude, ChatGPT, Perplexity, Le Chat). Adressen werden direkt geöffnet.
-- **Linke Leiste** – Hilfe, Über, Einstellungen · Lesezeichen, Erinnerungen (mit Zähler für fällige), Notizen, Wetter (Open-Meteo, ohne API-Schlüssel), Fokusmodus, Hintergrund-Galerie
-- **Uhr & Datum** – Klick auf die Uhr (oder Einstellungen → „Uhr anpassen“) öffnet das Uhr-Design mit Live-Vorschau:
-  - 10 Vorlagen (Klassisch, Hauchdünn, Kräftig, Neon, Elegant, Terminal, Abendrot, Polarlicht, Plakat, Tinte)
-  - Schrift: Standard, Serif, Monospace, Rund, Schmal, Slab, Plakativ, Handschrift, jede installierte Schrift per Name oder eine eigene Schriftdatei (TTF/OTF/WOFF/WOFF2); Schriftstärke, Größe, Zeichenabstand
-  - Stil: Kontur (Linienstärke), gefüllt oder Farbverlauf; Farbe automatisch passend zum Hintergrund oder frei; Leuchten, Deckkraft, Schatten, blinkender Doppelpunkt
-  - Position: oben links/rechts, über der Suche, zwischen Suche und Kacheln, unten links/Mitte/rechts, Abstand zum Rand – Suche und Kacheln rücken automatisch zur Seite
-  - 24h/12h, Sekunden, Datum ein/aus mit 5 Formaten
-- **Kürzlich geschlossen** unten rechts
-- **Hintergründe** (Berg-Symbol in der Leiste) – eigenes Bild, Galerie, täglich neues Bild, einfarbig oder Verlauf mit 20 Farbfeldern und freier Farbwahl (bei hellen Farben wird die Schrift automatisch dunkel), Füllen/Strecken/…, Schatten, Einblenden
-- **Einstellungen** – Allgemein (inkl. Sprache, Links zu Uhr- und Kachel-Design), Sicherung (Export/Import als JSON), Darstellung (jedes Element ein-/ausblendbar), Benachrichtigungen
-- **Fokusmodus** (Alt+F) – nur Uhr, Begrüßung, Tagesaufgaben und 25/50/5-Minuten-Timer
-- **Sprache:** Deutsch oder Englisch (Einstellungen → Allgemein → Sprache; „Automatisch“ folgt der Firefox-Sprache)
-- Panels folgen dem hellen/dunklen Firefox-Design
+- **App tiles** – add them with the **+** on the right edge:
+  - *Popular*: well-known sites with brand icons, a search field, or type any address
+  - *Custom*: address, name, icon from a URL or file, background color, zoom
+  - *Firefox*: your most visited sites
+  - Reorder tiles by drag & drop, drag links from the bookmarks toolbar straight onto the page, pencil = edit, × = remove (with undo)
+- **Tile design** (palette button in the toolbar) – 12 presets (Classic, Neon, Rainbow, Glass, Brand glow, Cyber, Crystal, Dream, Ember, Crest, Retro, Minimal) with a live preview, or set everything yourself:
+  - Shape: rounded (free radius), square, circle, squircle, leaf, drop, blob, hexagon, octagon, diamond, shield
+  - Frame: solid color, gradient or rainbow; width, opacity, rotating animation
+  - Glow: on hover, always or pulsing – in the frame color, tile color or a custom color, adjustable strength
+  - Hover: lift, zoom, 3D tilt, wiggle, bounce, spin, float; shine effect, shadow, labels
+  - every tile can also get its own frame color (pencil → “Custom frame color”)
+- **Search** – uses your Firefox search engine; switch to other engines or AI on the left (Claude, ChatGPT, Perplexity, Le Chat). Addresses open directly.
+- **Left toolbar** – help, about, settings · bookmarks, reminders (with a counter for due ones), notes, weather (Open-Meteo, no API key), focus mode, background gallery
+- **Clock & date** – click the clock (or Settings → “Customize clock”) to open the clock designer with a live preview:
+  - 10 presets (Classic, Hairline, Bold, Neon, Elegant, Terminal, Sunset, Aurora, Poster, Ink)
+  - Font: default, serif, monospace, rounded, condensed, slab, display, handwriting, any installed font by name, or your own font file (TTF/OTF/WOFF/WOFF2); weight, size, letter spacing
+  - Style: outline (line width), solid or gradient; color automatically matched to the background or free choice; glow, opacity, shadow, blinking colon
+  - Position: top left/right, above the search, between search and tiles, bottom left/center/right, distance from the edge – search and tiles move aside automatically
+  - 24h/12h, seconds, date on/off in 5 formats
+- **Recently closed** in the bottom right corner
+- **Backgrounds** (mountain icon in the toolbar) – your own image, gallery, a new image every day, solid color or gradient with 20 swatches and a free color picker (text turns dark automatically on light colors), fill/stretch/…, shading, fade-in
+- **Settings** – General (incl. language, links to clock and tile design), Backup (export/import as JSON), Appearance (show or hide every element), Notifications
+- **Focus mode** (Alt+F) – only the clock, a greeting, daily tasks and a 25/50/5-minute timer
+- **Language:** English or German (Settings → General → Language; “Automatic” follows the Firefox language)
+- Panels follow the light/dark Firefox theme
 
-Tastenkürzel: `/` oder `Strg+K` Suchfeld · `Esc` Panels schließen · `Alt+F` Fokusmodus
+Keyboard shortcuts: `/` or `Ctrl+K` search field · `Esc` close panels · `Alt+F` focus mode
 
-## Installieren
+## Installation
 
-### Zum Ausprobieren (bis zum nächsten Firefox-Neustart)
+### To try it out (until the next Firefox restart)
 
-1. In Firefox `about:debugging#/runtime/this-firefox` öffnen
-2. **Temporäres Add-on laden …** → `manifest.json` aus diesem Ordner wählen
-3. Neuen Tab öffnen. Firefox fragt einmal, ob die Erweiterung den neuen Tab übernehmen darf → **Änderungen behalten**
+1. Open `about:debugging#/runtime/this-firefox` in Firefox
+2. **Load Temporary Add-on…** → select `manifest.json` from this folder
+3. Open a new tab. Firefox asks once whether the extension may take over the new tab page → **Keep changes**
 
-### Dauerhaft
+### Permanently
 
-Normale Firefox-Versionen installieren nur signierte Erweiterungen. Zwei Wege:
+Regular Firefox releases only install signed extensions. Two ways:
 
-- **Selbst signieren (empfohlen):** Auf [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) kostenlos anmelden, ZIP hochladen und *„Für mich selbst (nicht gelistet)“* wählen. Die signierte `.xpi` lässt sich dann ganz normal installieren. Mit `web-ext` geht das auch per Befehl:
+- **Sign it yourself (recommended):** Sign up for free at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/), upload the ZIP and choose *“On your own” (unlisted)*. The signed `.xpi` can then be installed normally. With `web-ext` this also works from the command line:
 
   ```bash
   npx web-ext sign --channel=unlisted --api-key=… --api-secret=…
   ```
 
-- **Firefox Developer Edition / Nightly / ESR:** In `about:config` `xpinstall.signatures.required` auf `false` setzen und die ZIP-Datei als `.xpi` installieren.
+- **Firefox Developer Edition / Nightly / ESR:** Set `xpinstall.signatures.required` to `false` in `about:config` and install the ZIP file as an `.xpi`.
 
-ZIP bauen (im Projektordner):
+Build the ZIP (in the project folder):
 
 ```bash
 zip -r -FS ../semper-new-tab.zip manifest.json newtab.html background.js css js img icons _locales
 ```
 
-### Als Startseite
+### As your homepage
 
-Im Panel **Über** (Stern) steht die Adresse der Seite zum Kopieren. In den Firefox-Einstellungen unter *Startseite → Startseite und neue Fenster → Benutzerdefinierte Adressen* einfügen.
+The **About** panel (star icon) shows the page address to copy. Paste it in the Firefox settings under *Home → Homepage and new windows → Custom URLs*.
 
-## Datenschutz
+## Privacy
 
-Alles wird lokal in `browser.storage.local` gespeichert. Externe Abrufe:
+Everything is stored locally in `browser.storage.local`. External requests:
 
-| Dienst | Wofür |
+| Service | Used for |
 |---|---|
-| api.open-meteo.com, geocoding-api.open-meteo.com | Wetter für den gewählten Ort |
-| picsum.photos | Hintergrund-Galerie (Unsplash-Fotos) |
-| cdn.jsdelivr.net (Simple Icons) | Markensymbole beim Hinzufügen bekannter Seiten |
-| icons.duckduckgo.com | Favicons für sonstige Seiten |
+| api.open-meteo.com, geocoding-api.open-meteo.com | Weather for the chosen location |
+| picsum.photos | Background gallery (Unsplash photos) |
+| cdn.jsdelivr.net (Simple Icons) | Brand icons when adding well-known sites |
+| icons.duckduckgo.com | Favicons for other sites |
 
-## Entwicklung
+## Development
 
-`newtab.html` lässt sich auch ohne Firefox im Browser öffnen (z. B. `python3 -m http.server`): `js/shim.js` ersetzt dann den Erweiterungsspeicher durch `localStorage`. Lesezeichen, Kürzlich geschlossen, Firefox-Suchmaschinen und Benachrichtigungen gibt es nur in der echten Erweiterung.
+`newtab.html` also runs in a normal browser without Firefox (e.g. with `python3 -m http.server`): `js/shim.js` then replaces the extension storage with `localStorage`. Bookmarks, recently closed tabs, Firefox search engines and notifications only work in the real extension.
 
-Aufbau:
+Structure:
 
 ```
-manifest.json      Manifest V3, ersetzt den neuen Tab
-newtab.html        Seite
-background.js      Alarme → Desktop-Benachrichtigungen (Erinnerungen, Timer)
-css/style.css      Gestaltung
-js/main.js         Start, Sichtbarkeit, Tastenkürzel
-js/i18n.js         Übersetzungen (Deutsch → Englisch)
-_locales/          Name & Beschreibung der Erweiterung (de/en)
-js/store.js        Speicher + Standardeinstellungen + Backup
-js/tiles.js        Kacheln, Symbole, Drag & Drop
-js/addpanel.js     Panel „App hinzufügen“
-js/search.js       Suche & Suchmaschinen
-js/settings.js     Einstellungen
-js/widgets.js      Hilfe, Über, Lesezeichen, Notizen, Erinnerungen
-js/weather.js      Wetter
-js/wallpaper.js    Hintergrund, Galerie, Tagesbild
-js/clock.js        Uhr: Anzeige, Position, Schriftdatei
-js/clockstyle.js   Uhr-Design: Standardwerte, Schriften, Vorlagen
-js/clockpanel.js   Panel „Uhr anpassen“
-js/focus.js        Fokusmodus, Tagesaufgaben, Timer
-js/recent.js       Kürzlich geschlossen
-img/default.svg    Standard-Hintergrund
+manifest.json      Manifest V3, overrides the new tab page
+newtab.html        The page
+background.js      Alarms → desktop notifications (reminders, timer)
+css/style.css      Styles
+js/main.js         Startup, visibility, keyboard shortcuts
+js/i18n.js         Translations (German → English)
+_locales/          Extension name & description (de/en)
+js/store.js        Storage, default settings, backup
+js/tiles.js        Tiles, icons, drag & drop
+js/tilestyle.js    Tile design: shapes, frames, glow, presets
+js/stylepanel.js   “Tile design” panel
+js/addpanel.js     “Add app” panel
+js/search.js       Search & search engines
+js/settings.js     Settings
+js/widgets.js      Help, about, bookmarks, notes, reminders
+js/weather.js      Weather
+js/wallpaper.js    Background, gallery, daily image
+js/clock.js        Clock: display, position, font file
+js/clockstyle.js   Clock design: defaults, fonts, presets
+js/clockpanel.js   “Customize clock” panel
+js/focus.js        Focus mode, daily tasks, timer
+js/recent.js       Recently closed
+img/default.svg    Default background
 ```
+
+## License
+
+[MIT](LICENSE)
