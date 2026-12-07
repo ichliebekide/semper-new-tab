@@ -1,0 +1,12 @@
+# Lokale Werkzeug-Einstellungen
+.claude/
+
+# Gebaute Pakete
+*.zip
+*.xpi
+web-ext-artifacts/
+.web-extension-id
+
+# System
+.DS_Store
+Thumbs.db

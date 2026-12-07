@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuer Tab</title>
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+  <div id="bg" aria-hidden="true"></div>
+  <div id="bg-shade" aria-hidden="true"></div>
+  <div id="night-shade" aria-hidden="true"></div>
+
+  <!-- Linke Leiste -->
+  <nav id="toolbar" aria-label="Werkzeugleiste">
+    <div class="tb-group">
+      <button class="tb-btn" id="tb-help" data-panel="help" title="Hilfe"></button>
+      <button class="tb-btn" id="tb-about" data-panel="about" title="Über Semper"></button>
+      <button class="tb-btn" id="tb-settings" data-panel="settings" title="Einstellungen"></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" id="tb-bookmarks" data-panel="bookmarks" title="Lesezeichen"></button>
+      <button class="tb-btn" id="tb-reminders" data-panel="reminders" title="Erinnerungen"><span class="badge" hidden></span></button>
+      <button class="tb-btn" id="tb-notes" data-panel="notes" title="Notizen"></button>
+      <button class="tb-btn tb-weather" id="tb-weather" data-panel="weather" title="Wetter"></button>
+      <button class="tb-btn" id="tb-focus" title="Fokusmodus"></button>
+      <button class="tb-btn" id="tb-wallpapers" data-panel="wallpapers" title="Hintergründe"></button>
+      <button class="tb-btn" id="tb-style" data-panel="tilestyle" title="Kachel-Design"></button>
+    </div>
+  </nav>
+
+  <!-- Seitenpanel links -->
+  <aside id="side-panel" class="panel panel-left" aria-hidden="true">
+    <header class="panel-head">
+      <h2 id="side-title"></h2>
+      <button class="icon-btn" id="side-close" title="Schließen"></button>
+    </header>
+    <div class="panel-body" id="side-body"></div>
+  </aside>
+
+  <main id="main">
+    <form id="search" autocomplete="off" role="search">
+      <button type="button" id="engine-btn" title="Suchmaschine wählen"></button>
+      <input id="search-input" type="text" spellcheck="false"
+             placeholder="Im Web suchen, URL eingeben oder KI fragen" aria-label="Suche">
+      <button type="submit" id="search-submit" title="Suchen"></button>
+      <div id="engine-menu" class="menu" hidden></div>
+    </form>
+
+    <section id="tiles" aria-label="Apps"></section>
+
+    <section id="focus-view" hidden>
+      <p class="focus-greeting" id="focus-greeting"></p>
+      <div id="focus-timer">
+        <div id="timer-display">25:00</div>
+        <div class="timer-btns">
+          <button data-min="25">25 min</button>
+          <button data-min="50">50 min</button>
+          <button data-min="5">Pause 5</button>
+          <button id="timer-stop" hidden>Stopp</button>
+        </div>
+      </div>
+      <div id="focus-todo">
+        <form id="todo-form"><input id="todo-input" placeholder="Was willst du heute schaffen?" maxlength="200"></form>
+        <ul id="todo-list"></ul>
+        <button id="todo-clear" class="link-btn" hidden>Erledigte entfernen</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="clock-wrap" class="clock-wrap">
+    <div id="clock" class="clock-time"></div>
+    <div id="date" class="clock-date"></div>
+  </div>
+
+  <button id="add-btn" title="App hinzufügen" aria-label="App hinzufügen"></button>
+
+  <!-- Panel rechts: Apps hinzufügen -->
+  <aside id="add-panel" class="panel panel-right" aria-hidden="true">
+    <div class="seg" role="tablist">
+      <button role="tab" data-tab="popular" class="active">Beliebt</button>
+      <button role="tab" data-tab="custom">Eigene</button>
+      <button role="tab" data-tab="firefox">Firefox</button>
+    </div>
+    <div class="panel-body" id="add-body"></div>
+  </aside>
+
+  <div id="recent" hidden>
+    <button id="recent-btn">Kürzlich geschlossen</button>
+    <div id="recent-list" class="menu" hidden></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/shim.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
