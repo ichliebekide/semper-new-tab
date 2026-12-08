@@ -1,5 +1,5 @@
 import { initStore, settings, on } from './store.js';
-import { $, $$ } from './util.js';
+import { $, $$, markup, setMarkup } from './util.js';
 import { ICONS } from './icons.js';
 import { initBackground, renderWallpaperPanel } from './wallpaper.js';
 import { initClock } from './clock.js';
@@ -70,12 +70,12 @@ function applySettings() {
 }
 
 function initToolbar() {
-  for (const [id, svg] of Object.entries(TOOLBAR_ICONS)) $(`#${id}`).insertAdjacentHTML('afterbegin', svg);
+  for (const [id, svg] of Object.entries(TOOLBAR_ICONS)) $(`#${id}`).prepend(...markup(svg));
   $$('#toolbar [data-panel]').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
     togglePanel(b.dataset.panel);
   }));
-  $('#side-close').innerHTML = ICONS.close;
+  setMarkup($('#side-close'), ICONS.close);
   $('#side-close').addEventListener('click', closePanel);
   registerPanel('wallpapers', { title: tr('Hintergründe'), render: renderWallpaperPanel });
 }

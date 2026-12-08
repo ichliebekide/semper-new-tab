@@ -1,5 +1,5 @@
 import { settings, updateSettings, on } from './store.js';
-import { api, h, $, looksLikeUrl, normalizeUrl, go } from './util.js';
+import { api, h, $, looksLikeUrl, normalizeUrl, go, setMarkup } from './util.js';
 import { ICONS } from './icons.js';
 import { tr } from './i18n.js';
 
@@ -31,7 +31,7 @@ function paintEngineButton() {
   const ic = currentEngineIcon();
   btn.textContent = '';
   if (ic.src) btn.append(h('img', { src: ic.src, alt: '' }));
-  else btn.innerHTML = ic.html;
+  else setMarkup(btn, ic.html);
   const sel = settings().searchEngine;
   btn.title = sel.startsWith('ai:') ? tr(AI_ENGINES[sel]?.name) : `${tr('Suchmaschine')}: ${ic.title || tr('Standard')}`;
 }
@@ -78,7 +78,7 @@ export async function initSearch() {
   const form = $('#search');
   const input = $('#search-input');
   const menu = $('#engine-menu');
-  $('#search-submit').innerHTML = ICONS.search;
+  setMarkup($('#search-submit'), ICONS.search);
   engines = await loadEngines();
   paintEngineButton();
   on('settings', paintEngineButton);

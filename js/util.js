@@ -1,5 +1,17 @@
 export const api = globalThis.browser;
 
+const parser = new DOMParser();
+
+/** Statisches Markup (die eigenen SVG-Symbole aus icons.js) in DOM-Knoten umwandeln – ohne innerHTML. */
+export function markup(str) {
+  return [...parser.parseFromString(String(str), 'text/html').body.childNodes];
+}
+
+/** Inhalt eines Elements durch statisches Markup ersetzen. */
+export function setMarkup(el, str) {
+  el.replaceChildren(...markup(str));
+}
+
 /** Kleiner DOM-Helfer: h('div', {class: 'x', onclick: fn}, 'Text', kind) */
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -7,7 +19,7 @@ export function h(tag, attrs = {}, ...children) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
     else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
-    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'html') setMarkup(el, v);
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
     else if (k in el && typeof v !== 'string') el[k] = v;
     else el.setAttribute(k, v === true ? '' : v);

@@ -1,5 +1,5 @@
 import { get, set } from './store.js';
-import { api, h, $, $$, uid, hostOf, faviconFor, looksLikeUrl, normalizeUrl, downscale, toast } from './util.js';
+import { api, h, $, $$, uid, hostOf, faviconFor, looksLikeUrl, normalizeUrl, downscale, toast, setMarkup } from './util.js';
 import { ICONS } from './icons.js';
 import { POPULAR } from './sites.js';
 import { fetchGlyph, paintFace, tileFromSite, tileFromUrl, siteForUrl, nameFromUrl, addTile } from './tiles.js';
@@ -247,7 +247,7 @@ async function renderFirefox(el) {
 
 export function initAddPanel() {
   const btn = $('#add-btn');
-  btn.innerHTML = ICONS.plus;
+  setMarkup(btn, ICONS.plus);
   btn.addEventListener('click', (e) => { e.stopPropagation(); isAddOpen() ? closeAdd() : openAdd(); });
   $$('#add-panel .seg button').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.tab !== 'custom') editing = null;
