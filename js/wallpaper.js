@@ -1,5 +1,5 @@
 import { get, set, on, settings, updateSettings } from './store.js';
-import { h, $, downscale, blobToDataURL, escapeCssUrl, todayKey, toast, contrastColor } from './util.js';
+import { h, $, downscale, blobToDataURL, escapeCssUrl, todayKey, toast, contrastColor, safeUrl } from './util.js';
 import { tr } from './i18n.js';
 
 export const DEFAULT_BG = 'img/default.svg';
@@ -204,7 +204,7 @@ export function renderWallpaperPanel(el) {
       h('button', { class: 'btn btn-small', title: tr('Zufälliges Bild'), onclick: () => dailyRotate(true) }, tr('Zufall'))),
     h('label', { class: 'check' }, daily, h('span', {}, tr('Jeden Tag ein neues Bild'))),
     bg?.author
-      ? h('p', { class: 'muted small' }, tr('Aktuelles Foto: '), h('a', { href: bg.link, target: '_blank', rel: 'noopener' }, bg.author), ' (Unsplash)')
+      ? h('p', { class: 'muted small' }, tr('Aktuelles Foto: '), h('a', { href: safeUrl(bg.link), target: '_blank', rel: 'noopener' }, bg.author), ' (Unsplash)')
       : '',
     h('p', { class: 'section-label' }, tr('Farbe & Verlauf')),
     colorChooser(),

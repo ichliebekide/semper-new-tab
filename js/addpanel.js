@@ -1,5 +1,5 @@
 import { get, set } from './store.js';
-import { api, h, $, $$, uid, hostOf, faviconFor, looksLikeUrl, normalizeUrl, downscale, toast, setMarkup } from './util.js';
+import { api, h, $, $$, uid, hostOf, faviconFor, looksLikeUrl, normalizeUrl, downscale, toast, setMarkup, safeUrl } from './util.js';
 import { ICONS } from './icons.js';
 import { POPULAR } from './sites.js';
 import { fetchGlyph, paintFace, tileFromSite, tileFromUrl, siteForUrl, nameFromUrl, addTile } from './tiles.js';
@@ -189,7 +189,7 @@ function renderCustom(el) {
     const raw = urlIn.value.trim();
     if (!raw) { urlIn.focus(); return; }
     draft.url = normalizeUrl(raw);
-    try { new URL(draft.url); } catch { toast(tr('Ungültige Adresse')); return; }
+    if (!safeUrl(draft.url)) { toast(tr('Ungültige Adresse')); return; }
     draft.name = nameIn.value.trim() || nameFromUrl(draft.url);
     if (!iconTouched && !draft.icon) await autoIcon();
     const tiles = get('tiles') || [];

@@ -1,5 +1,5 @@
 import { get, set, on, settings } from './store.js';
-import { h, $, uid, hostOf, faviconFor, contrastColor, escapeCssUrl, toast } from './util.js';
+import { h, $, uid, hostOf, faviconFor, contrastColor, escapeCssUrl, toast, safeUrl } from './util.js';
 import { ICONS } from './icons.js';
 import { POPULAR, DEFAULT_TILE_NAMES } from './sites.js';
 import { applyStyleVars, applyTileVars, enableTilt } from './tilestyle.js';
@@ -13,7 +13,7 @@ export function fetchGlyph(si, color = '#fff') {
   const [slug, ver = SI_VERSION] = si.split('@');
   const key = `${slug}@${ver}:${color}`;
   if (!glyphCache.has(key)) {
-    glyphCache.set(key, fetch(`https://cdn.jsdelivr.net/npm/simple-icons@${ver}/icons/${slug}.svg`)
+    glyphCache.set(key, fetch(`https://cdn.jsdelivr.net/npm/simple-icons@${encodeURIComponent(ver)}/icons/${encodeURIComponent(slug)}.svg`)
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => txt && txt.includes('<svg')
         ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(txt.replace('<svg ', `<svg fill="${color}" `))
@@ -123,7 +123,7 @@ export function renderTiles() {
   el.textContent = '';
   tiles.forEach((t, i) => {
     const a = h('a', {
-      class: 'tile', href: t.url, draggable: 'true', 'data-id': t.id, title: t.url,
+      class: 'tile', href: safeUrl(t.url), draggable: 'true', 'data-id': t.id, title: t.url,
       target: newTab ? '_blank' : null, rel: 'noopener',
     },
     buildShape(t),

@@ -60,6 +60,18 @@ export function normalizeUrl(text) {
   return (/^(localhost|\d{1,3}(\.\d{1,3}){3})/i.test(t) ? 'http://' : 'https://') + t;
 }
 
+const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'ftp:', 'file:']);
+
+/** Nur echte Web-Adressen zulassen – kein javascript:, data: usw. Gibt die Adresse oder null zurück. */
+export function safeUrl(url) {
+  try {
+    const u = new URL(url);
+    return SAFE_PROTOCOLS.has(u.protocol) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
@@ -120,6 +132,8 @@ export function toast(msg, action) {
 }
 
 export function go(url, newTab = false) {
+  url = safeUrl(url);
+  if (!url) return;
   if (newTab) {
     if (api.tabs?.create) api.tabs.create({ url });
     else window.open(url, '_blank', 'noopener');
