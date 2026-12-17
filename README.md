@@ -38,7 +38,7 @@ Keyboard shortcuts: `/` or `Ctrl+K` search field · `Esc` close panels · `Alt+F
 
 1. Open `about:debugging#/runtime/this-firefox` in Firefox
 2. **Load Temporary Add-on…** → select `manifest.json` from this folder
-3. Open a new tab. Firefox asks once whether the extension may take over the new tab page → **Keep changes**
+3. Open a new tab. Firefox asks once whether the extension may take over the new tab page and the homepage → **Keep changes**
 
 ### Permanently
 
@@ -60,7 +60,7 @@ zip -r -FS ../semper-new-tab.zip manifest.json newtab.html background.js css js 
 
 ### As your homepage
 
-The **About** panel (star icon) shows the page address to copy. Paste it in the Firefox settings under *Home → Homepage and new windows → Custom URLs*.
+Semper New Tab also replaces the Firefox homepage, so it appears when Firefox starts. Firefox asks once whether to keep this change. If you declined, the **About** panel (star icon) shows the page address to copy: paste it in the Firefox settings under *Home → Homepage and new windows → Custom URLs*.
 
 ## Privacy
 
