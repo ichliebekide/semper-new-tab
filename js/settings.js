@@ -83,6 +83,7 @@ function render(el) {
     check(tr('Fokus-Button'), 'focus', true),
     check(tr('Hintergründe-Button'), 'wallpapers', true),
     check(tr('Design-Button'), 'style', true),
+    check(tr('Spiele-Button'), 'games', true),
     h('p', { class: 'section-label' }, tr('Sonstiges')),
     check(tr('Datum & Uhrzeit'), 'datetime', true),
     check(tr('Kürzlich geschlossen'), 'recent', true),

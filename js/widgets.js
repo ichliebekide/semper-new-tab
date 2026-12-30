@@ -13,6 +13,8 @@ function renderHelp(el) {
     item(tr('Apps ordnen & bearbeiten'), tr('Kacheln per Drag & Drop verschieben. Beim Darüberfahren erscheinen Stift (bearbeiten) und × (entfernen).')),
     item(tr('Suche'), tr('Sucht mit deiner Firefox-Suchmaschine. Über das Symbol links wählst du eine andere Suchmaschine oder eine KI (Claude, ChatGPT …). Adressen werden direkt geöffnet.')),
     item(tr('Kachel-Design'), tr('Die Palette in der linken Leiste: Vorlagen wie Neon, Regenbogen oder Glas – oder alles selbst einstellen: Form, Rahmen (Farbe, Verlauf, Regenbogen, animiert), Leuchten und Hover-Effekte. Beim Bearbeiten einer Kachel kannst du ihr eine eigene Rahmenfarbe geben.')),
+    item(tr('Hintergrund-Effekte'), tr('Im Panel „Hintergründe“: Sterne, Polarlicht, Schnee, Feuerwerk und mehr – mit eigener Menge, Farbe und Geschwindigkeit. „Wie das Wetter“ richtet sich nach deinem Ort.')),
+    item(tr('Spiele'), tr('Der Controller in der linken Leiste: fünf kleine Spiele für zwischendurch. Deine Rekorde werden gespeichert und sind Teil der Sicherung.')),
     item(tr('Fokusmodus'), tr('Der Kreis-Button blendet alles außer Uhr, Tagesaufgaben und Timer aus.')),
     item(tr('Erinnerungen'), tr('Die Glocke: Erinnerung mit Uhrzeit anlegen – Firefox zeigt zur Zeit eine Desktop-Benachrichtigung.')),
     item(tr('Tastenkürzel'), tr('/ oder Strg+K: Suchfeld · Esc: Panels schließen · Alt+F: Fokusmodus')),

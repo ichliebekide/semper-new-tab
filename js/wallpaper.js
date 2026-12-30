@@ -1,5 +1,6 @@
 import { get, set, on, settings, updateSettings } from './store.js';
 import { h, $, downscale, blobToDataURL, escapeCssUrl, todayKey, toast, contrastColor, safeUrl } from './util.js';
+import { fxChooser } from './fx.js';
 import { tr } from './i18n.js';
 
 export const DEFAULT_BG = 'img/default.svg';
@@ -208,6 +209,8 @@ export function renderWallpaperPanel(el) {
       : '',
     h('p', { class: 'section-label' }, tr('Farbe & Verlauf')),
     colorChooser(),
+    h('p', { class: 'section-label' }, tr('Effekte')),
+    fxChooser(),
     h('p', { class: 'section-label' }, tr('Anzeige')),
     displayOptions(),
   );

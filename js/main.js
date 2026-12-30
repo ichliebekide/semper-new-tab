@@ -2,6 +2,8 @@ import { initStore, settings, on } from './store.js';
 import { $, $$, markup, setMarkup } from './util.js';
 import { ICONS } from './icons.js';
 import { initBackground, renderWallpaperPanel } from './wallpaper.js';
+import { initFx } from './fx.js';
+import { initGames } from './games.js';
 import { initClock } from './clock.js';
 import { initClockPanel } from './clockpanel.js';
 import { initSearch } from './search.js';
@@ -25,6 +27,7 @@ const TOOLBAR_ICONS = {
   'tb-notes': ICONS.notes,
   'tb-focus': ICONS.focus,
   'tb-wallpapers': ICONS.picture,
+  'tb-games': ICONS.gamepad,
   'tb-style': ICONS.palette,
 };
 
@@ -39,6 +42,7 @@ const VISIBILITY = {
   focus: '#tb-focus',
   wallpapers: '#tb-wallpapers',
   style: '#tb-style',
+  games: '#tb-games',
   datetime: '#clock-wrap',
   recent: '#recent',
   dailyTodo: '#focus-todo',
@@ -115,6 +119,7 @@ async function main() {
   // Sprachwechsel (auch aus einem anderen Tab) → Seite neu aufbauen
   on('settings', (s) => { if (resolveLang(s.language) !== getLang()) location.reload(); });
   initBackground();
+  initFx();
   applySettings();
   on('settings', applySettings);
   initClock();
@@ -127,6 +132,7 @@ async function main() {
   initWidgets();
   initWeather();
   initFocus();
+  initGames();
   initRecent();
   initGlobalEvents();
   document.body.classList.remove('loading');

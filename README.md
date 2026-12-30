@@ -1,6 +1,6 @@
 # Semper New Tab
 
-A Firefox extension that replaces the new tab page: app tiles, search, a big clock, weather, notes, reminders, a focus mode with daily tasks and a timer, and custom backgrounds. Available in English and German.
+A Firefox extension that replaces the new tab page: app tiles, search, a big clock, weather, notes, reminders, a focus mode with daily tasks and a timer, and custom backgrounds with animated effects, and a few small games. Available in English and German.
 
 ## Features
 
@@ -25,6 +25,10 @@ A Firefox extension that replaces the new tab page: app tiles, search, a big clo
   - 24h/12h, seconds, date on/off in 5 formats
 - **Recently closed** in the bottom right corner
 - **Backgrounds** (mountain icon in the toolbar) – your own image, gallery, a new image every day, solid color or gradient with 20 swatches and a free color picker (text turns dark automatically on light colors), fill/stretch/…, shading, fade-in
+- **Background effects** (in the backgrounds panel) – 14 animated effects on top of any image or color: starry sky, light jump, aurora, color mist, network, glyph rain, snow, rain, petals, fireflies, embers, fireworks, bubbles, waves – or “Live weather”, which follows your location
+  - Amount, speed, size, opacity, automatic or custom colors; reacts to the mouse, optional sparks at the pointer
+  - Pauses in hidden tabs and during games, 30 fps power saving option, still image when the system asks for reduced motion
+- **Games** (controller in the toolbar) – five small original games with saved records: Star Pilot, Neon Snake, Crystal Breaker, Orbit Switch, Tile Pairs (uses the icons of your own tiles). Mouse or keyboard, `P` pause, `R` restart, `M` sound, `Esc` close
 - **Settings** – General (incl. language, links to clock and tile design), Backup (export/import as JSON), Appearance (show or hide every element), Notifications
 - **Focus mode** (Alt+F) – only the clock, a greeting, daily tasks and a 25/50/5-minute timer
 - **Language:** English or German (Settings → General → Language; “Automatic” follows the Firefox language)
@@ -97,6 +101,10 @@ js/settings.js     Settings
 js/widgets.js      Help, about, bookmarks, notes, reminders
 js/weather.js      Weather
 js/wallpaper.js    Background, gallery, daily image
+js/effects.js      Background effects: drawing
+js/fx.js           Background effects: page integration, picker
+js/games.js        Games panel and shared game frame (pause, sound, records)
+js/games/          One file per game, loaded on demand
 js/clock.js        Clock: display, position, font file
 js/clockstyle.js   Clock design: defaults, fonts, presets
 js/clockpanel.js   “Customize clock” panel

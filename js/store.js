@@ -1,6 +1,7 @@
 import { api } from './util.js';
 import { DEFAULT_TILE_STYLE } from './tilestyle.js';
 import { DEFAULT_CLOCK } from './clockstyle.js';
+import { DEFAULT_FX } from './effects.js';
 import { tr } from './i18n.js';
 
 export const DEFAULT_SETTINGS = {
@@ -22,6 +23,7 @@ export const DEFAULT_SETTINGS = {
   focusMode: false,
   tileStyle: DEFAULT_TILE_STYLE,
   clock: DEFAULT_CLOCK,
+  fx: DEFAULT_FX,
   show: {
     help: true,
     review: true,
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS = {
     dailyTodo: true,
     search: true,
     style: true,
+    games: true,
   },
 };
 
@@ -47,6 +50,7 @@ const DEFAULTS = {
   reminders: [],
   bg: null,
   clockFont: null,
+  games: { sound: true, scores: {} },
   weather: null,
   timer: null,
 };
@@ -63,6 +67,7 @@ const VALID = {
   reminders: (v) => Array.isArray(v),
   bg: (v) => v === null || isObj(v),
   weather: (v) => v === null || isObj(v),
+  games: (v) => isObj(v) && isObj(v.scores),
   clockFont: (v) => v === null || (isObj(v) && typeof v.data === 'string'),
 };
 
@@ -81,6 +86,7 @@ function mergeSettings(s) {
       ...(!s?.clock && s?.clockStyle === 'solid' ? { style: 'solid', weight: 200, preset: 'custom' } : {}),
       ...(s?.clock || {}),
     },
+    fx: { ...DEFAULT_FX, ...(s?.fx || {}) },
   };
 }
 
@@ -127,6 +133,7 @@ export function updateSettings(patch) {
     show: { ...s.show, ...(patch.show || {}) },
     tileStyle: { ...s.tileStyle, ...(patch.tileStyle || {}) },
     clock: { ...s.clock, ...(patch.clock || {}) },
+    fx: { ...s.fx, ...(patch.fx || {}) },
   });
 }
 
