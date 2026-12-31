@@ -89,6 +89,24 @@ function sfx(name) {
   } catch { /* kein Ton verfügbar */ }
 }
 
+// Leuchten einmal je Farbe vorzeichnen statt in jedem Bild neue Verläufe anzulegen
+const halos = new Map();
+function halo(color) {
+  let c = halos.get(color);
+  if (!c) {
+    c = h('canvas', { width: 128, height: 128 });
+    const g = c.getContext('2d');
+    const rgb = hexRgb(color).join(',');
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, `rgba(${rgb},1)`);
+    gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 128, 128);
+    halos.set(color, c);
+  }
+  return c;
+}
+
 /* ---------- Spielrahmen ---------- */
 
 const KEYMAP = {
@@ -173,12 +191,10 @@ async function openGame(def) {
     shake(n) { if (!quiet) shake = Math.max(shake, n); },
     over: finish,
     glow(x, y, r, color, a = 0.5) {
-      const rgb = hexRgb(color).join(',');
-      const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(${rgb},${a})`);
-      gr.addColorStop(1, `rgba(${rgb},0)`);
-      ctx.fillStyle = gr;
-      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      const old = ctx.globalAlpha;
+      ctx.globalAlpha = old * a;
+      ctx.drawImage(halo(color), x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = old;
     },
   };
 

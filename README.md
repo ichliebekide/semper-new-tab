@@ -103,6 +103,7 @@ js/weather.js      Weather
 js/wallpaper.js    Background, gallery, daily image
 js/effects.js      Background effects: drawing
 js/fx.js           Background effects: page integration, picker
+js/fxworker.js     Background effects: runs the drawing in its own thread
 js/games.js        Games panel and shared game frame (pause, sound, records)
 js/games/          One file per game, loaded on demand
 js/clock.js        Clock: display, position, font file

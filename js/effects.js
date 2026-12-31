@@ -27,15 +27,22 @@ const rgba = (hex, a) => `rgba(${hexRgb(hex).join(',')},${a})`;
 
 /* ---------- Vorgerenderte Bilder (viel schneller als Verläufe pro Partikel) ---------- */
 
+// Läuft auch im Worker (fxworker.js), dort gibt es kein document
+function newCanvas(w, h) {
+  if (typeof OffscreenCanvas === 'function') return new OffscreenCanvas(w, h);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
 const sprites = new Map();
 function sprite(key, w, h, paint) {
   let c = sprites.get(key);
   if (!c) {
     // Beim Ziehen am Farbregler entstehen viele Farben → Speicher begrenzen
     if (sprites.size > 120) sprites.clear();
-    c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
+    c = newCanvas(w, h);
     paint(c.getContext('2d'));
     sprites.set(key, c);
   }
@@ -72,7 +79,7 @@ function dot(ctx, img, x, y, r, a) {
    e: ctx, w, h, amount/speed/size (1 = normal), pal (Farben), light, mouse {x, y, on} */
 
 function stars(e) {
-  const n = Math.round((e.w * e.h) / 2600 * e.amount);
+  const n = Math.round(e.area / 2600 * e.amount);
   const list = Array.from({ length: n }, () => ({
     x: Math.random(), y: Math.random(), z: rnd(0.15, 1) ** 2, c: pick(e.pal), p: rnd(0, TAU), f: rnd(0.6, 2.4),
   }));
@@ -116,7 +123,7 @@ function stars(e) {
 }
 
 function warp(e) {
-  const n = Math.round(Math.min(900, (e.w * e.h) / 3200) * e.amount);
+  const n = Math.round(Math.min(900, e.area / 3200) * e.amount);
   const spawn = (s, z = 1) => Object.assign(s, { x: rnd(-1, 1), y: rnd(-1, 1), z, c: pick(e.pal) });
   const list = Array.from({ length: n }, () => spawn({}, rnd(0.05, 1)));
   let cx = 0.5, cy = 0.5;
@@ -147,7 +154,7 @@ function warp(e) {
 }
 
 function network(e) {
-  const n = Math.min(190, Math.round((e.w * e.h) / 12500 * e.amount));
+  const n = Math.min(190, Math.round(e.area / 12500 * e.amount));
   const reach = 135 * Math.sqrt(e.size);
   const list = Array.from({ length: n }, () => ({
     x: rnd(0, e.w), y: rnd(0, e.h), vx: rnd(-22, 22), vy: rnd(-22, 22), r: rnd(1.4, 3), c: pick(e.pal),
@@ -203,10 +210,9 @@ function aurora(e) {
     g.fillRect(0, 0, 1, 128);
   });
   // klein zeichnen und weich hochskalieren – das ergibt den fließenden Look fast gratis
-  const S = 9;
-  const buf = document.createElement('canvas');
-  buf.width = Math.ceil(e.w / S);
-  buf.height = Math.ceil(e.h / S);
+  // höchstens 200 Spalten, sonst wird es auf breiten Monitoren teuer
+  const S = Math.max(9, e.w / 200);
+  const buf = newCanvas(Math.max(1, Math.ceil(e.w / S)), Math.max(1, Math.ceil(e.h / S)));
   const g = buf.getContext('2d');
   const bands = Array.from({ length: Math.max(1, Math.round(4 * e.amount)) }, (_, i) => ({
     c: e.pal[i % e.pal.length], y: 0.34 + (i % 4) * 0.09, p: i * 1.9, f: 1 + i * 0.23,
@@ -256,7 +262,7 @@ function clouds(e) {
 }
 
 function snow(e) {
-  const n = Math.round(Math.min(700, (e.w * e.h) / 5200) * e.amount);
+  const n = Math.round(Math.min(700, e.area / 5200) * e.amount);
   const list = Array.from({ length: n }, () => ({
     x: rnd(0, e.w), y: rnd(0, e.h), z: rnd(0.25, 1), p: rnd(0, TAU), c: pick(e.pal), vx: 0,
   }));
@@ -281,7 +287,7 @@ function snow(e) {
 }
 
 function rain(e) {
-  const n = Math.round(Math.min(650, (e.w * e.h) / 4600) * e.amount);
+  const n = Math.round(Math.min(650, e.area / 4600) * e.amount);
   const list = Array.from({ length: n }, () => ({ x: rnd(0, e.w), y: rnd(0, e.h), z: rnd(0.3, 1), c: pick(e.pal) }));
   const splash = [];
   let lean = 0.12;
@@ -325,7 +331,7 @@ function rain(e) {
 }
 
 function fireflies(e) {
-  const n = Math.round(Math.min(130, (e.w * e.h) / 19000) * e.amount);
+  const n = Math.round(Math.min(130, e.area / 19000) * e.amount);
   const list = Array.from({ length: n }, () => ({
     x: rnd(0, e.w), y: rnd(0, e.h), a: rnd(0, TAU), p: rnd(0, TAU), f: rnd(0.5, 1.4), r: rnd(9, 22), c: pick(e.pal),
   }));
@@ -353,7 +359,7 @@ function fireflies(e) {
 }
 
 function bubbles(e) {
-  const n = Math.round(Math.min(90, (e.w * e.h) / 26000) * e.amount);
+  const n = Math.round(Math.min(90, e.area / 26000) * e.amount);
   const spawn = (b, y) => Object.assign(b, { x: rnd(0, e.w), y, r: rnd(7, 34) * e.size, p: rnd(0, TAU), c: pick(e.pal) });
   const list = Array.from({ length: n }, () => spawn({}, rnd(0, e.h)));
   const pops = [];
@@ -511,7 +517,7 @@ function fireworks(e) {
 }
 
 function embers(e) {
-  const n = Math.round(Math.min(260, (e.w * e.h) / 9500) * e.amount);
+  const n = Math.round(Math.min(260, e.area / 9500) * e.amount);
   const spawn = (p, y) => Object.assign(p, { x: rnd(0, e.w), y, r: rnd(3, 10), v: rnd(30, 105), p: rnd(0, TAU), c: pick(e.pal), top: rnd(-0.1, 0.55) * e.h });
   const list = Array.from({ length: n }, () => spawn({}, rnd(0, e.h)));
   return {
@@ -534,7 +540,7 @@ function embers(e) {
 }
 
 function petals(e) {
-  const n = Math.round(Math.min(120, (e.w * e.h) / 20000) * e.amount);
+  const n = Math.round(Math.min(120, e.area / 20000) * e.amount);
   const list = Array.from({ length: n }, () => ({
     x: rnd(0, e.w), y: rnd(0, e.h), z: rnd(0.45, 1), a: rnd(0, TAU), s: rnd(-1.4, 1.4), p: rnd(0, TAU), c: pick(e.pal), vx: 0,
   }));
@@ -578,12 +584,13 @@ function petals(e) {
   };
 }
 
-// pal: Farben auf dunklem, light: Farben auf hellem Hintergrund; add: Licht addieren
+// pal: Farben auf dunklem, light: Farben auf hellem Hintergrund; add: Licht addieren;
+// res: weiche Effekte brauchen keine volle Auflösung – der Browser skaliert sie hoch
 export const EFFECTS = {
   stars: { name: 'Sternenhimmel', make: stars, add: true, pal: ['#ffffff', '#cfe3ff', '#ffe9c9'], light: ['#475569', '#4f46e5', '#0369a1'] },
   warp: { name: 'Lichtsprung', make: warp, add: true, pal: ['#ffffff', '#93c5fd', '#c4b5fd'], light: ['#334155', '#2563eb', '#7c3aed'] },
-  aurora: { name: 'Polarlicht', make: aurora, add: true, pal: ['#34d399', '#22d3ee', '#818cf8', '#e879f9'], light: ['#10b981', '#06b6d4', '#6366f1', '#d946ef'] },
-  clouds: { name: 'Farbnebel', make: clouds, add: true, pal: ['#6366f1', '#db2777', '#0891b2', '#7c3aed'], light: ['#a5b4fc', '#f9a8d4', '#67e8f9', '#c4b5fd'] },
+  aurora: { name: 'Polarlicht', make: aurora, add: true, res: 0.34, pal: ['#34d399', '#22d3ee', '#818cf8', '#e879f9'], light: ['#10b981', '#06b6d4', '#6366f1', '#d946ef'] },
+  clouds: { name: 'Farbnebel', make: clouds, add: true, res: 0.2, pal: ['#6366f1', '#db2777', '#0891b2', '#7c3aed'], light: ['#a5b4fc', '#f9a8d4', '#67e8f9', '#c4b5fd'] },
   network: { name: 'Netzwerk', make: network, pal: ['#7dd3fc', '#a5b4fc', '#ffffff'], light: ['#0369a1', '#4338ca', '#334155'] },
   code: { name: 'Zeichenregen', make: code, pal: ['#38bdf8', '#2dd4bf', '#818cf8'], light: ['#0369a1', '#0f766e', '#4338ca'] },
   snow: { name: 'Schnee', make: snow, pal: ['#ffffff', '#e0f2fe'], light: ['#60a5fa', '#94a3b8'] },
@@ -595,6 +602,8 @@ export const EFFECTS = {
   bubbles: { name: 'Seifenblasen', make: bubbles, pal: ['#bae6fd', '#fbcfe8', '#ddd6fe', '#bbf7d0'], light: ['#0ea5e9', '#ec4899', '#8b5cf6', '#22c55e'] },
   waves: { name: 'Wellen', make: waves, pal: ['#38bdf8', '#6366f1', '#22d3ee', '#a78bfa'], light: ['#0ea5e9', '#6366f1', '#06b6d4', '#8b5cf6'] },
 };
+
+const FULL_HD = 1920 * 1080;
 
 /** Spielt einen Effekt auf einem Canvas ab. Zeichenfläche ist w×h „virtuelle“ Pixel. */
 export class FxPlayer {
@@ -624,6 +633,8 @@ export class FxPlayer {
     this.add = !!def?.add && !light;
     this.env = {
       ctx: this.ctx, w: this.w, h: this.h, light,
+      // Fläche für die Partikelzahl: über Full HD hinaus nur noch langsam mehr
+      area: Math.min(this.w * this.h, FULL_HD + Math.max(0, this.w * this.h - FULL_HD) * 0.3),
       amount: o.amount / 100, speed: o.speed / 100, size: o.size / 100,
       pal: !o.autoColor ? [o.color, o.color2] : def ? (light ? def.light : def.pal) : ['#ffffff'],
       mouse: o.mouse ? this.mouse : { x: 0, y: 0, on: false },
@@ -664,6 +675,11 @@ export class FxPlayer {
     for (let i = 0; i < seconds * 30; i++) this.frame(1 / 30);
   }
 
+  /** Mausposition; on = false, wenn sie die Seite verlässt. */
+  point(x, y, on) { Object.assign(this.mouse, { x, y, on }); }
+
+  click(x, y) { this.fx?.click?.(x, y); }
+
   spark(x, y, n, spread) {
     for (let i = 0; i < n && this.sparks.length < 220; i++) {
       this.sparks.push({ x, y, vx: rnd(-spread, spread), vy: rnd(-spread, spread), l: rnd(0.6, 1), r: rnd(0.5, 1), c: pick(this.trailPal) });
@@ -675,7 +691,8 @@ export class FxPlayer {
     if (!this.fx && !this.sparks.length) { this.raf = 0; this.frame(0); return; }
     this.raf = requestAnimationFrame(this.tick);
     const gap = now - this.last;
-    if (this.opts?.eco && gap < 31) return;
+    // Auf 120–240-Hz-Monitoren nicht jedes Bild zeichnen: 60–90 pro Sekunde reichen (sparsam: 30)
+    if (gap < (this.opts?.eco ? 31 : 10)) return;
     this.last = now;
     // Der erste Zeitstempel kann knapp vor performance.now() liegen → nie negativ
     this.frame(Math.max(0, Math.min(0.05, gap / 1000)));

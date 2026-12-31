@@ -6,6 +6,7 @@ import { tr } from './i18n.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let player = null;
+let shownSpeed = null;
 let applied = '';
 let paused = false;
 
@@ -33,6 +34,46 @@ function resolved() {
 
 const isActive = (fx) => fx.type !== 'none' || fx.trail;
 
+/**
+ * Spielt die Effekte bevorzugt in einem eigenen Thread (siehe fxworker.js) und liefert dieselben
+ * Methoden wie FxPlayer. Geht das nicht, wird wie früher auf der Seite selbst gezeichnet.
+ */
+function createPlayer(canvas, onFallback) {
+  const direct = (c) => new FxPlayer(c);
+  if (typeof Worker !== 'function' || !canvas.transferControlToOffscreen) return direct(canvas);
+  let target = null;
+  let worker;
+  try {
+    worker = new Worker(new URL('./fxworker.js', import.meta.url), { type: 'module' });
+    const off = canvas.transferControlToOffscreen();
+    worker.postMessage(['init', off], [off]);
+  } catch (e) {
+    console.warn('Effekte ohne eigenen Thread', e);
+    worker?.terminate();
+  }
+  const fallback = () => {
+    if (target) return;
+    worker?.terminate();
+    // Ein abgegebenes Canvas lässt sich nicht zurückholen → frisches einsetzen
+    const old = $('#fx');
+    const fresh = old.cloneNode(false);
+    old.replaceWith(fresh);
+    target = direct(fresh);
+    onFallback();
+  };
+  if (!worker) { setTimeout(fallback); }
+  else {
+    let ready = false;
+    worker.onmessage = () => { ready = true; };
+    worker.onerror = (e) => { if (!ready) { e.preventDefault(); fallback(); } else console.error('Effekt-Fehler', e.message); };
+  }
+  const api = {};
+  for (const m of ['resize', 'set', 'setSpeed', 'warm', 'play', 'stop', 'point', 'click', 'spark']) {
+    api[m] = (...a) => { if (target) target[m](...a); else worker?.postMessage([m, ...a]); };
+  }
+  return api;
+}
+
 function run() {
   if (!player) return;
   const fx = resolved();
@@ -49,13 +90,17 @@ function apply(force = false) {
   const { opacity, speed, ...rest } = fx;
   const key = JSON.stringify([rest, light]);
   if (!force && key === applied) {
-    if (player.opts?.speed !== speed) player.setSpeed(speed);
+    if (shownSpeed !== speed) player.setSpeed(speed);
+    shownSpeed = speed;
     run();
     return;
   }
   applied = key;
-  // Volle Retina-Auflösung sieht man bei weichen Partikeln nicht, sie kostet aber viel
-  player.resize(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.5));
+  shownSpeed = speed;
+  // Höchstens rund 2,4 Mio. Bildpunkte – mehr sieht man bei weichen Partikeln nicht, es kostet aber viel
+  const full = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / Math.max(1, innerWidth * innerHeight)));
+  const res = EFFECTS[fx.type]?.res;
+  player.resize(innerWidth, innerHeight, res ? Math.min(full, fx.trail ? 0.5 : res) : full);
   player.set(fx, light);
   if (reduced.matches && fx.type !== 'none') player.warm();
   run();
@@ -68,7 +113,7 @@ export function pauseFx(v) {
 }
 
 export function initFx() {
-  player = new FxPlayer($('#fx'));
+  player = createPlayer($('#fx'), () => apply(true));
   apply();
   on('settings', () => apply());
   on('bg', () => apply());
@@ -79,14 +124,15 @@ export function initFx() {
   let timer;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 150); });
   addEventListener('pointermove', (e) => {
-    Object.assign(player.mouse, { x: e.clientX, y: e.clientY, on: true });
-    if (settings().fx.trail && !paused && !reduced.matches) { player.spark(e.clientX, e.clientY, 2, 26); run(); }
+    const { type, mouse, trail } = settings().fx;
+    if (type !== 'none' && mouse) player.point(e.clientX, e.clientY, true);
+    if (trail && !paused && !reduced.matches) { player.spark(e.clientX, e.clientY, 2, 26); run(); }
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { player.mouse.on = false; });
+  document.documentElement.addEventListener('pointerleave', () => { player.point(0, 0, false); });
   addEventListener('pointerdown', (e) => {
     // nur Klicks auf die freie Fläche, nicht auf Kacheln oder Panels
     if (paused || reduced.matches || !e.target.matches?.('html, body, #main, #tiles, #bg')) return;
-    if (settings().fx.mouse) player.fx?.click?.(e.clientX, e.clientY);
+    if (settings().fx.mouse) player.click(e.clientX, e.clientY);
     if (settings().fx.trail) { player.spark(e.clientX, e.clientY, 26, 130); run(); }
   });
 }
